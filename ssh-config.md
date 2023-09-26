@@ -1,6 +1,6 @@
 # SSH Config
 
-The SSH config file contains information on how the remote server shall be accessed. Its existence is required, but it does not need explicit information on how a host can be accessed. An exemplary configuration can be found under `ssh/config.default`. **It is necessary to copy this configuration to `ssh/config` before running Benchi.** This is done to avoid potential leakage of network architecture information into the git repository.
+The SSH config file contains information on how the remote server shall be accessed. Its existence is required, but it does not need explicit information on how a host can be accessed. An exemplary configuration can be found under `ssh/config.default`. **It is necessary to copy this configuration to `ssh/config` before running ST_Benchi.** This is done to avoid potential leakage of network architecture information into the git repository.
 
 ```bash
 HOST *

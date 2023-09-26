@@ -4,7 +4,7 @@ We designed the workload definition such that it can be divided into four parts:
 
 ## Dataset locations
 
-Defining the dataset locations is straight forward: In the given field, simply supply one folder each for the raster and vector dataset. These folders then contain the dataset files themselves. While looking like an overhead for self-contained files like `.geojson` or `.geotiff`, this allows Benchi to easily handle multi-file datasets as they occur in *ESRI Shapefiles*.
+Defining the dataset locations is straight forward: In the given field, simply supply one folder each for the raster and vector dataset. These folders then contain the dataset files themselves. While looking like an overhead for self-contained files like `.geojson` or `.geotiff`, this allows ST_Benchi to easily handle multi-file datasets as they occur in *ESRI Shapefiles*.
 
 ```yaml
   data:
@@ -15,11 +15,11 @@ Defining the dataset locations is straight forward: In the given field, simply s
 
 ## Query
 
-As Benchi is capable to test a plethora of systems which do not support a common query language, we cannot simply define our query using SQL or a similar query language. Instead, we decided to define a benchmark-specific query language that can be translated effortlessly into other query languages. As the focus of Benchi is to only combine one vector and raster dataset each, our domain-specific query language only needs to support a subset of possible queries. The user therefore is limited to defining attributes for the following query parameters: `get` including aggregations, `where`, `group`, and `order`. Finally, for the join parameter the user has to define for the two input datasets, whether they contain vector or raster datasets. They also have to define a join condition, which uses a subset of spatial relations as possible conditions.
+As ST_Benchi is capable to test a plethora of systems which do not support a common query language, we cannot simply define our query using SQL or a similar query language. Instead, we decided to define a benchmark-specific query language that can be translated effortlessly into other query languages. As the focus of ST_Benchi is to only combine one vector and raster dataset each, our domain-specific query language only needs to support a subset of possible queries. The user therefore is limited to defining attributes for the following query parameters: `get` including aggregations, `where`, `group`, and `order`. Finally, for the join parameter the user has to define for the two input datasets, whether they contain vector or raster datasets. They also have to define a join condition, which uses a subset of spatial relations as possible conditions.
 
 It is possible to aggregate on both raster and vector attributes. If an aggregation occurs, all non-aggregated attributes need to again occur in the `group` condition.
 
-The value of a raster pixel is always called `sval`. Benchi currently can neither handle multiple raster values per pixel within one band, nor operations on multiple bands. 
+The value of a raster pixel is always called `sval`. ST_Benchi currently can neither handle multiple raster values per pixel within one band, nor operations on multiple bands. 
 
 The sample query part, wrapped inside the `workload` object:
 
@@ -53,20 +53,20 @@ Here, the query is kept rather simple: If the system does not support a special 
 
 ### Spatial Relations for Joins
 
-Benchi currently supports three different join conditions.
+ST_Benchi currently supports three different join conditions.
 
 #### `intersect`
 
-When choosing `intersect`, Benchi will perform the join based on the `ST_Intersects` predicate.
+When choosing `intersect`, ST_Benchi will perform the join based on the `ST_Intersects` predicate.
 
 #### `contains`
 
-When choosing `contains`, Benchi will perform the join based on the `ST_Contains` predicate.
+When choosing `contains`, ST_Benchi will perform the join based on the `ST_Contains` predicate.
 
 
 #### `bestrasvecjoin`
 
-When choosing `bestrasvecjoin`, Benchi will perform the join based on a set of chained spatial predicates. The goal is to create a match only if the interior of two spatial objects overlaps. This is done to avoid any inaccuracies where two spatial objects may only connect on their boundaries. The 9IM for this predicate is as follows:
+When choosing `bestrasvecjoin`, ST_Benchi will perform the join based on a set of chained spatial predicates. The goal is to create a match only if the interior of two spatial objects overlaps. This is done to avoid any inaccuracies where two spatial objects may only connect on their boundaries. The 9IM for this predicate is as follows:
 
 $$
 bestrasvecjoin = 
@@ -82,7 +82,7 @@ At the moment, this predicate can only be used with Sedona due to limitations wi
 
 ## Parameters
 
-To facilitate easy benchmarking, Benchi also supports setting parameters that are tested automatically. Most of these parameters change how the datasets are ingested and are therefore handled by the [preprocessor](preprocessor.md). Most of these parameters take in arrays. Benchi then automatically creates all possible combinations and executes them as benchmark runs within a benchmark set (see [database](results-db.md)).
+To facilitate easy benchmarking, ST_Benchi also supports setting parameters that are tested automatically. Most of these parameters change how the datasets are ingested and are therefore handled by the [preprocessor](preprocessor.md). Most of these parameters take in arrays. ST_Benchi then automatically creates all possible combinations and executes them as benchmark runs within a benchmark set (see [database](results-db.md)).
 
 All possible parameters as well as some sample values:
 
@@ -164,9 +164,9 @@ All possible parameters as well as some sample values:
 
 The user has the option to define a set of benchmark parameters. These parameters are used by the `BenchmarkRunFactory` to create consecutive benchmark runs that automatically test the specified parameter combinations. Modifiable parameters include those affecting file types the datasets should have prior to ingestion, when and how to modify the CRS of the datasets, selecting the type of vectorization the raster dataset should use if required by the system, and the tile size of the raster dataset. If a paramater is not defined explicitly, it will be set automatically using some default value.
 
-For example, we can choose three different benchmark parameters: The `raster_tile_size` defines a list of tile sizes to test, `align_to_crs` defines that in this case the CRS of the vector dataset should be aligned to the CRS of the raster dataset, and `align_crs_at_stage` states, that the CRS should be aligned in the preprocess stage. Implicitly, Benchi will e.g. set the `vector_file_type` and `raster_file_type` parameters to the file types the datasets are provided in, in this case `SHP` and `GeoTIFF`.
+For example, we can choose three different benchmark parameters: The `raster_tile_size` defines a list of tile sizes to test, `align_to_crs` defines that in this case the CRS of the vector dataset should be aligned to the CRS of the raster dataset, and `align_crs_at_stage` states, that the CRS should be aligned in the preprocess stage. Implicitly, ST_Benchi will e.g. set the `vector_file_type` and `raster_file_type` parameters to the file types the datasets are provided in, in this case `SHP` and `GeoTIFF`.
 
-The parameters can also define options like the target file format for both raster and vector files, information on raster tile sizes, and the `vectorization_type`, which is especially important for vector-based systems. There also exist the `raster_depth`, `raster_resolution`, and `vector_resolution` that can modify the raster and vector datasets directly. Initially we intended to base dataset classes on only one dataset and then reduce resolution and depth of the datasets on-the-fly using GDAL for the raster transformations and a suitable algorithm like the Ramer-Douglas-Peucker algorithm for reducing the vertex-to-feature ratio in vector datasets. Because we found enough real-world datasets to base our dataset classes on, these parameters serve no function in the current version of Benchi.
+The parameters can also define options like the target file format for both raster and vector files, information on raster tile sizes, and the `vectorization_type`, which is especially important for vector-based systems. There also exist the `raster_depth`, `raster_resolution`, and `vector_resolution` that can modify the raster and vector datasets directly. Initially we intended to base dataset classes on only one dataset and then reduce resolution and depth of the datasets on-the-fly using GDAL for the raster transformations and a suitable algorithm like the Ramer-Douglas-Peucker algorithm for reducing the vertex-to-feature ratio in vector datasets. Because we found enough real-world datasets to base our dataset classes on, these parameters serve no function in the current version of ST_Benchi.
 
 After the parameters have been loaded, they are checked for accuracy and consistency in the `FileIO` class to prevent any misconfigurations. Also, some final fixes are applied to shape the configs properly. Then, before the data is returned to the main routine, duplicates are eliminated to avoid running any benchmark twice without necessity.
 

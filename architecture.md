@@ -57,6 +57,6 @@ benchiroot/
 
 
 ### Logs
-Benchi records a bunch of logs during runtime. All logs created on the host and the docker containers it is running are forwarded to the controller. To save space and increase legibility, Benchi truncates repeated output lines with the amount of repetitions. The logs of Benchi are not saved automatically and therefore need to be exported manually, if they shall be examined later on.
+ST_Benchi records a bunch of logs during runtime. All logs created on the host and the docker containers it is running are forwarded to the controller. To save space and increase legibility, ST_Benchi truncates repeated output lines with the amount of repetitions. The logs of ST_Benchi are not saved automatically and therefore need to be exported manually, if they shall be examined later on.
 
 

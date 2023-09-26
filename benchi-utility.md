@@ -1,6 +1,6 @@
-# Benchi Utility
+# ST_Benchi Utility
 
-The Benchi utility is the main interaction point with the benchmarking framework. Located in the root folder at `benchi.py` It is running on the controller and therefore managing the full benchmarking process. It exposes a bunch of options and arguments that can be used to control the benchmarking process.
+The ST_Benchi utility is the main interaction point with the benchmarking framework. Located in the root folder at `benchi.py` It is running on the controller and therefore managing the full benchmarking process. It exposes a bunch of options and arguments that can be used to control the benchmarking process.
 
 ## Arguments Valid for all Routines
 
@@ -22,7 +22,7 @@ python benchi.py --config controller-config.yaml --experiment recipe_1.yaml --ex
 
 ## `start` Routine Specific Arguments
 
-The `start` routine is the main routine of Benchi, as it initializes a benchmark run. By default, it calls the `cleanup` routine after each benchmark run and the `eval` routine after each benchmark set.
+The `start` routine is the main routine of ST_Benchi, as it initializes a benchmark run. By default, it calls the `cleanup` routine after each benchmark run and the `eval` routine after each benchmark set.
 
 ### `--system` {name}
 
@@ -30,7 +30,7 @@ If the `--system` argument is supplied with a name only benchmark sets for this 
 
 ### `--singlerun` and `--no-singlerun`
 
-The `--singlerun` and `--no-singlerun` arguments together form a toggle-switch. When `--singlerun` is active (thus: True), only the first benchmark run of each workload definition will be executed. This is useful when trying to debug Benchi or a workload definition. False by default.
+The `--singlerun` and `--no-singlerun` arguments together form a toggle-switch. When `--singlerun` is active (thus: True), only the first benchmark run of each workload definition will be executed. This is useful when trying to debug ST_Benchi or a workload definition. False by default.
 
 
 ### `--postcleanup` and `--no-postcleanup`
@@ -44,7 +44,7 @@ The `--eval` and `--no-eval` arguments together form a toggle-switch. When `--no
 
 ## `eval` Routine Specific Arguments
 
-The `eval` routine can take results of Benchi runs and compile them into an accuracy metric based on a user-defined function implemented in Python.
+The `eval` routine can take results of ST_Benchi runs and compile them into an accuracy metric based on a user-defined function implemented in Python.
 
 An exemplary call could look like this:
 
@@ -54,7 +54,7 @@ python benchi.py eval --config /config/eval-config.yaml --experiment "" --evalba
 
 ### `--resultsfile` {file_1} … {file_n}
 
-The `--resultsfile` argument specifies a lsit of files the evaluator shall use as a base for its evaluation run. The filenames can be either fetched from the logs of Benchi itself, or from the [results database](results-db.md).
+The `--resultsfile` argument specifies a lsit of files the evaluator shall use as a base for its evaluation run. The filenames can be either fetched from the logs of ST_Benchi itself, or from the [results database](results-db.md).
 
 ### `--evalbase`
 
