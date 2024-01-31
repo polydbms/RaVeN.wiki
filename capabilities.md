@@ -1,6 +1,6 @@
 # Capabilities
 
-Not all parameters set in the [Workload Definition](workload-definition.md) may be applicable to every system defined that can be controlled by ST_Benchi. Packaged within the utility is therefore a `capabilites.yaml` file that defines limits of the different systems that may be tested. Each capability is defined as a key, with systems being assigned to a capability using a list.
+Not all parameters set in the [Workload Definition](workload-definition.md) may be applicable to every system defined that can be controlled by RaVeN. Packaged within the utility is therefore a `capabilites.yaml` file that defines limits of the different systems that may be tested. Each capability is defined as a key, with systems being assigned to a capability using a list.
 
 The `capabilities.yaml`:
 
@@ -29,6 +29,6 @@ systems:
     - rasdaman
 ```
 
-The factory also takes into account the different quirks and requirements the systems need in order to function properly. For example, HeavyAI and Sedona both require vectorization of the raster data prior to execution. This detail is noted in the capabilities definition of ST_Benchi, which is queried by the factory when loading the parameters. This capabilities document also holds information for other parts of the improvements.
+The factory also takes into account the different quirks and requirements the systems need in order to function properly. For example, HeavyAI and Sedona both require vectorization of the raster data prior to execution. This detail is noted in the capabilities definition of RaVeN, which is queried by the factory when loading the parameters. This capabilities document also holds information for other parts of the improvements.
 
 
