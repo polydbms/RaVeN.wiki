@@ -1,6 +1,6 @@
-# Getting Started
+# Getting Started wit Benchmarks
 
-RaVeN is a benchmarking framework designed to benchmark systems capable of computing zonal statistics. Based on a workload definition file it takes one vector and raster dataset each and computes one zonal statistic per function and vector feature supplied based on the raster image. These results are returned as a CSV file. For analysis, RaVeN also records and returns latency and resource utilization metrics.
+Besides generationg results fo Zonal Statistics queries, RaVeN is also designed to compare different systems and parameters. Based on a workload definition it takes one vector and raster dataset each and computes one zonal statistic per function and vector feature supplied based on the raster image. These results are returned as a CSV file. For analysis, RaVeN also records and returns latency and resource utilization metrics.
 
 
 
@@ -96,6 +96,22 @@ experiments:
     - name: postgis
       port: 25432
 
+```
+
+Declarative workload definition:
+
+```python
+# Datasets definition
+zs_result = ZSGen(
+        raster="/data/sentinel2a_mol_band9",
+        vector="/data/ALKIS_bezirk_MOL") \
+# Aggregation operations
+  .group("oid") \
+  .summarize({"max": ZSGen.COUNT, "avg": ZSGen.SUM}) \
+  .join_using(ZSGen.INTERSECT) \
+# Systems
+  .system([ZSSystem.PostGIS(port=25432),
+           ZSSystem.Beast()])
 ```
 
 ### Raster and Vector Files
