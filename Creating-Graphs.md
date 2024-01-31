@@ -1,4 +1,4 @@
-ST_Benchi has a strong dependency to the [STBenchiGraphs]() package, which can use the [[results-db]] created by ST_Benchi to create custom graphs on the results. Under the hood, STBenchiGraphs heavily relies on dplyr, dbplyr, tidyr, ggplot2 and duckdb.
+RaVeN has a strong dependency to the [STBenchiGraphs]() package, which can use the [[results-db]] created by RaVeN to create custom graphs on the results. Under the hood, STBenchiGraphs heavily relies on dplyr, dbplyr, tidyr, ggplot2 and duckdb.
 
 # Installation
 
@@ -61,4 +61,4 @@ For further configuration options of the functions, please refer to the document
 
 # Important to remember
 
-STBenchiGraphs has to use the same DuckDB-Version as ST_Benchi. If you want to bump the DuckDB-version of one package, you have to also bump the version of the other.
+STBenchiGraphs has to use the same DuckDB-Version as RaVeN. If you want to bump the DuckDB-version of one package, you have to also bump the version of the other.
