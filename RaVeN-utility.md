@@ -1,6 +1,6 @@
-# ST_Benchi Utility
+# RaVeN Utility
 
-The ST_Benchi utility is the main interaction point with the benchmarking framework. Located in the root folder at `benchi.py` It is running on the controller and therefore managing the full benchmarking process. It exposes a bunch of options and arguments that can be used to control the benchmarking process.
+The RaVeN utility is the main interaction point with the benchmarking framework. Located in the root folder at `benchi.py` It is running on the controller and therefore managing the full benchmarking process. It exposes a bunch of options and arguments that can be used to control the benchmarking process.
 
 ## Arguments Valid for all Routines
 
