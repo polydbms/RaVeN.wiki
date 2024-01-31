@@ -27,4 +27,4 @@ The preprocess utility is packaged into a separate docker container. It can be b
 docker build . --target=preprocess -t preprocess
 ```
 
-**Note: If a new version of the preprocessor shall be used, the reference to the container needs to be updated in each `preprocess.sh` script, which can be found at `hub/deployment/files/**/preprocess.sh`.** If ST_Benchi is used in its dockerized version, the version also has to be updated there.
+**Note: If a new version of the preprocessor shall be used, the reference to the container needs to be updated in each `preprocess.sh` script, which can be found at `hub/deployment/files/**/preprocess.sh`.** If RaVeN is used in its dockerized version, the version also has to be updated there.
