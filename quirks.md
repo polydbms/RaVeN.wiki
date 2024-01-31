@@ -18,8 +18,8 @@ The interpretation of raster pixels in Beast depends on the type of the vector f
 
 ## Raster Bands
 
-Currently, ST_Benchi does not support join operations on multiple raster bands. If a raster image contains more than a single band, ST_Benchi should always chopose the first one for any operation.
+Currently, RaVeN does not support join operations on multiple raster bands. If a raster image contains more than a single band, RaVeN should always choose the first one for any operation.
 
 ## Resource Utilization Runaways
 
-ST_Benchi logs the resource utilization of the different containers by running `docker stats` in a forever loop. This loop is interrupted once a benchmark run has been completed. If benchi does not exit gracefully, the docker stats-loop may therefore still run in the background, even if everything else has already been stopped. It is therefore advised to check the host for any running docker stats-loops from time to time, and especially when developing either ST_Benchi or a workload definition. 
+RaVeN logs the resource utilization of the different containers by running `docker stats` in a forever loop. This loop is interrupted once a benchmark run has been completed. If RaVeN does not exit gracefully, the docker stats-loop may therefore still run in the background, even if everything else has already been stopped. It is therefore advised to check the host for any running docker stats-loops from time to time, and especially when developing either RaVeN or a workload definition. 
