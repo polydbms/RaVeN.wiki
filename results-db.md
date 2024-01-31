@@ -6,4 +6,4 @@ To keep redundancies at a minimum, we developed the schema in 3NF. Initial point
 
 The database also stores the location of the result files as well as some related metadata. While theoretically possible, we decided against storing the raw results in the database, because this would have required the schema to be flexible. We also decided against storing the results as unstructured data, which would not have yielded the improvements storing we were looking for. In theory though, it would be easily possible to store the results of the accuracy metric in the database by adding another entity type that connects to the `benchmark_run` table using a parallel relationship type.
 
-![Schema of the ST_Benchi databse](_static/dbschema.svg "Schema of the ST_Benchi databse")
+![Schema of the RaVeN databse](_static/dbschema.svg "Schema of the RaVeN databse")
